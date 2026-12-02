@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using System;
 
 [RequireComponent(typeof(EnemySpawner))]
 [RequireComponent(typeof(RoomDoorGenerator))]
@@ -11,6 +12,8 @@ public class RoomCombatController : MonoBehaviour
 
     [Header("Door Settings")]
     [SerializeField] private float doorCloseDelay = 0.1f;
+
+    public event Action OnRoomCompleted;
 
     private bool combatStarted;
     private bool roomCompleted;
@@ -95,5 +98,7 @@ public class RoomCombatController : MonoBehaviour
 
         // Abrimos todas las puertas inmediatamente.
         doorGenerator.SetBarriersActive(false);
+
+        OnRoomCompleted?.Invoke();
     }
 }
