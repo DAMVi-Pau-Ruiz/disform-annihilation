@@ -414,7 +414,7 @@ PrefabInstance:
     - target: {fileID: 1800765310587284273, guid: d3b0e5282ce6c4a40a9720a767da401b, type: 3}
       propertyPath: 'enemiesPrefabsToSpawn.Array.data[0]'
       value: 
-      objectReference: {fileID: 9053674315883276834, guid: a32fdc7a9b787ec4c8dde933266e0d19, type: 3}
+      objectReference: {fileID: 6560515900986881091, guid: 5f1030e1984b8c54caf9cf7535f0e3e8, type: 3}
     - target: {fileID: 2800140591233172478, guid: d3b0e5282ce6c4a40a9720a767da401b, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.4
