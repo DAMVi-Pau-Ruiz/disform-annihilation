@@ -160,6 +160,7 @@ GameObject:
   - component: {fileID: 1800765310587284273}
   - component: {fileID: 5465038558794355397}
   - component: {fileID: 7022481818661962873}
+  - component: {fileID: 7790943874997817448}
   m_Layer: 0
   m_Name: Boss_Type1
   m_TagString: Untagged
@@ -182,6 +183,7 @@ Transform:
   m_Children:
   - {fileID: 3908484326817194838}
   - {fileID: 2800140591233172478}
+  - {fileID: 4941151788922434344}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4935156464061579005
@@ -294,6 +296,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoomCombatController
   enemySpawner: {fileID: 1800765310587284273}
   doorGenerator: {fileID: 1777641633337689521}
+  doorCloseDelay: 0.1
 --- !u!114 &7022481818661962873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309,3 +312,50 @@ MonoBehaviour:
   fogPrefab: {fileID: 2918357810283635836, guid: b485efbe2772c22419036723e4f6becf, type: 3}
   fogThickness: 0.5
   heightOffset: 6
+--- !u!114 &7790943874997817448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5713212194223099508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43c0960dd1d2b9b4d9d0a2ccf452eec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossRoom
+  isFinalLevelBoss: 1
+  portalPrefab: {fileID: 4345526754120629508, guid: b4ceaf4a729779f42b5c7a8e1f207c2e, type: 3}
+  portalSpawnPosition: {fileID: 4941151788922434344}
+  roomCombat: {fileID: 5465038558794355397}
+--- !u!1 &7614032121930506433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4941151788922434344}
+  m_Layer: 0
+  m_Name: exitSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4941151788922434344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7614032121930506433}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6996682114891618870}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

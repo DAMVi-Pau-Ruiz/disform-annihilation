@@ -1,0 +1,45 @@
+
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class SceneLoader : Singleton<SceneLoader>
+{
+    public int escenaActual;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (Instance != this)
+            return;
+
+        DontDestroyOnLoad(gameObject);
+
+        escenaActual = SceneManager.GetActiveScene().buildIndex;
+
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        escenaActual = scene.buildIndex;
+    }
+
+    public void CargarSiguienteEscena()
+    {
+        int siguienteEscena = escenaActual + 1;
+
+        if (siguienteEscena < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(siguienteEscena);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+    }
+}
