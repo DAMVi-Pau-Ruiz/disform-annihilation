@@ -175,6 +175,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3787426931954344751, guid: ee1a148bc6a9b8d45ba9c88586cb1768, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8251710895664509050, guid: ee1a148bc6a9b8d45ba9c88586cb1768, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

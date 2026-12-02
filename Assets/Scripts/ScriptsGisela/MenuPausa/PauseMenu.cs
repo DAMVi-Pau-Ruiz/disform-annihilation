@@ -93,8 +93,8 @@ public class PauseMenu : MonoBehaviour
         ActivarScriptsJugador(true);
         Time.timeScale = 1f;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        //Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.visible = false;
 
         yield return null;
 
