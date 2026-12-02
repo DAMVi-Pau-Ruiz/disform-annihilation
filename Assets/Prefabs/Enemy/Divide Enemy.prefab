@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 466624128256028400}
   - component: {fileID: 3498298745254410467}
   - component: {fileID: 3296031107220454791}
+  - component: {fileID: 5822193104585583367}
   m_Layer: 3
   m_Name: Divide Enemy
   m_TagString: Enemy
@@ -32,13 +33,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9053674315883276834}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &357422346634082045
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -214,9 +215,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4adec3e2bff90964b856f347985a50ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Divide_Enemy_Movement
-  velocidad: 3.5
-  damage: 1
-  knockbackForce: 5
-  knockbackDuration: 0.3
   tiempoDivision: 5
   prefabEnemigo: {fileID: 9053674315883276834}
+  damage: 1
+--- !u!65 &5822193104585583367
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9053674315883276834}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
