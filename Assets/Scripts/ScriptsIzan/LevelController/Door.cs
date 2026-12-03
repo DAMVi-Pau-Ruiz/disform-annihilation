@@ -8,7 +8,7 @@ public class Door : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             SceneLoader.Instance.CargarSiguienteEscena();
-            
+            PlayerStatsManager.Instance.EndRun();
         }
     }
 }
