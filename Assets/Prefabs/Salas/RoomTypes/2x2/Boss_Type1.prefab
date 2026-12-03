@@ -280,6 +280,7 @@ MonoBehaviour:
   id: ENEMY_SPAWNER_01
   enemiesPrefabsToSpawn:
   - {fileID: 7956611257409602250, guid: 431bb34f082737a4f9f17b818744b426, type: 3}
+  - {fileID: 5909906980944666852, guid: c9b741a2c64786c4a822fedb7744d5bc, type: 3}
   enemiesSpawnPoints:
   - {fileID: 1338249530281676156}
 --- !u!114 &5465038558794355397
