@@ -24,8 +24,31 @@ public class PlayerStats : MonoBehaviour, IHealthSystem
 
     private void Awake()
     {
-        currentHealth = totalHealth;
         playerSaveable = GetComponent<PlayerSaveable>();
+
+        if (!PlayerStatsManager.Instance.IsInitialized())
+        {
+            currentHealth = totalHealth;
+
+            PlayerStatsData initialStats = new PlayerStatsData
+            {
+                totalHealth = totalHealth,
+                currentHealth = currentHealth,
+                invincibleTime = invincibleTime,
+                baseSpeed = baseSpeed,
+                slowMultiplier = slowMultiplier,
+                damage = damage,
+                damageMultiplier = damageMultiplier,
+                bulletsPerSecond = bulletsPerSecond,
+                bulletSpeed = bulletSpeed
+            };
+
+            PlayerStatsManager.Instance.InitializeStats(initialStats);
+        }
+        else
+        {
+            LoadManagerStats();
+        }
     }
     //#####################################################
     //Sistema de vida
@@ -174,8 +197,15 @@ public class PlayerStats : MonoBehaviour, IHealthSystem
         }
         else
         {
-            // Aquí puedes gestionar la muerte del jugador.
+            PlayerDeath();
         }
+    }
+
+    private void PlayerDeath()
+    {
+        PlayerStatsManager.Instance.EndRun();
+
+        SceneLoader.Instance.CargarEscena(0); //Por ahora esto funciona y 0 es el main menu
     }
 
     //Cura al player
@@ -216,8 +246,48 @@ public class PlayerStats : MonoBehaviour, IHealthSystem
         isInvincible = false;
     }
 
+    private void LoadManagerStats()
+    {
+        PlayerStatsData savedStats = PlayerStatsManager.Instance.GetStats();
+
+        totalHealth = savedStats.totalHealth;
+        currentHealth = savedStats.currentHealth;
+        invincibleTime = savedStats.invincibleTime;
+        baseSpeed = savedStats.baseSpeed;
+        slowMultiplier = savedStats.slowMultiplier;
+        damage = savedStats.damage;
+        damageMultiplier = savedStats.damageMultiplier;
+        bulletsPerSecond = savedStats.bulletsPerSecond;
+        bulletSpeed = savedStats.bulletSpeed;
+
+        isInvincible = false;
+    }
+
+    private void SaveManagerStats()
+    {
+        PlayerStatsData currentStats = new PlayerStatsData
+        {
+            totalHealth = totalHealth,
+            currentHealth = currentHealth,
+            invincibleTime = invincibleTime,
+
+            baseSpeed = baseSpeed,
+            slowMultiplier = slowMultiplier,
+
+            damage = damage,
+            damageMultiplier = damageMultiplier,
+            bulletsPerSecond = bulletsPerSecond,
+            bulletSpeed = bulletSpeed
+        };
+
+        PlayerStatsManager.Instance.SaveStats(currentStats);
+    }
+
+
     private void NotifySaveChange()
     {
+        SaveManagerStats();
+
         if (playerSaveable != null)
         {
             playerSaveable.NotifySaveChange();

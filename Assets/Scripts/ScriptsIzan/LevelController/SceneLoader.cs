@@ -42,4 +42,12 @@ public class SceneLoader : Singleton<SceneLoader>
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
     }
+
+    public void CargarEscena(int indice)
+    {
+        if (indice >= 0 && indice < SceneManager.sceneCountInBuildSettings)
+        {
+            SceneManager.LoadScene(indice);
+        }
+    }
 }
