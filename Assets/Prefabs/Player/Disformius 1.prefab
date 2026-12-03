@@ -753,6 +753,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2064853789315166329, guid: 3f35ad20d99dbc84ab4a9bf34409138d, type: 3}
   m_PrefabInstance: {fileID: 1703059272076723037}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7464787326489906769 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8086841946516311308, guid: 3f35ad20d99dbc84ab4a9bf34409138d, type: 3}
+  m_PrefabInstance: {fileID: 1703059272076723037}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3568603552611692503
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -761,6 +766,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 869477960988456279}
     m_Modifications:
+    - target: {fileID: 2283773637358778374, guid: 8572b3277be1cac41a497e34f1e1e92e, type: 3}
+      propertyPath: statsUIContainer
+      value: 
+      objectReference: {fileID: 7464787326489906769}
     - target: {fileID: 4829491923415752621, guid: 8572b3277be1cac41a497e34f1e1e92e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

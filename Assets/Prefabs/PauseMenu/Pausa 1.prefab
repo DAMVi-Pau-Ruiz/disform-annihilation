@@ -4667,7 +4667,7 @@ MonoBehaviour:
   qualityDropdown: {fileID: 3255068669396829768}
   fpsDropdown: {fileID: 3139422678539937392}
   statsToggle: {fileID: 2386859196597157276}
-  statsUIContainer: {fileID: 0}
+  statsUIContainer: {fileID: 1477728873462224434}
   sensitivitySlider: {fileID: 5005057849672786919}
   saveWarningPanel: {fileID: 2861735467433781065}
   warningMessageText: {fileID: 2997104295663119322}
