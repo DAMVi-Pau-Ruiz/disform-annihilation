@@ -33,8 +33,11 @@ public class SceneLoader : Singleton<SceneLoader>
         {
             SceneManager.LoadScene(siguienteEscena);
         }
+        if (escenaActual == 2)
+        {
+            SceneManager.LoadScene(0);
+        }
     }
-
     private void OnDestroy()
     {
         if (Instance == this)
